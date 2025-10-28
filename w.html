@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>万圣节搞怪派对</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a0f33;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            font-family: 'Arial', cursive;
+        }
+
+        /* 月亮 */
+        .moon {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background-color: #f0e68c;
+            border-radius: 50%;
+            box-shadow: 0 0 50px #fff;
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 30px #fff; }
+            to { box-shadow: 0 0 60px #fff; }
+        }
+
+        /* 蝙蝠 */
+        .bat {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background-color: #000;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(45deg);
+            animation: fly 15s linear infinite;
+        }
+
+        .bat:before, .bat:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+        }
+
+        .bat:before { top: -15px; left: 0; }
+        .bat:after { top: -15px; right: 0; }
+
+        @keyframes fly {
+            0% { transform: translateX(120vw) rotate(45deg); }
+            100% { transform: translateX(-20vw) rotate(45deg); }
+        }
+
+        /* 标题 */
+        h1 {
+            text-align: center;
+            color: #ff6600;
+            margin-top: 50px;
+            font-size: 3rem;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff6600;
+            animation: shake 5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        /* 南瓜 */
+        .pumpkin-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 50px auto;
+            position: relative;
+            height: 300px;
+        }
+
+        .pumpkin {
+            width: 200px;
+            height: 180px;
+            background-color: #ff6600;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            animation: bounce 3s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pumpkin:before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 40px;
+            background-color: #008000;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .eye {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #000;
+            top: 50px;
+        }
+
+        .left-eye {
+            left: 50px;
+            border-radius: 0 40%;
+        }
+
+        .right-eye {
+            right: 50px;
+            border-radius: 40% 0;
+        }
+
+        .mouth {
+            position: absolute;
+            width: 100px;
+            height: 40px;
+            border-bottom: 10px solid #000;
+            border-radius: 0 0 50% 50%;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 幽灵 */
+        .ghost {
+            position: absolute;
+            width: 80px;
+            height: 100px;
+            background-color: rgba(255,255,255,0.8);
+            border-radius: 50% 50% 0 0;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .ghost:before, .ghost:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+            top: 30px;
+        }
+
+        .ghost:before { left: 20px; }
+        .ghost:after { right: 20px; }
+
+        .ghost-mouth {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 0 0 50% 50%;
+            top: 60px;
+            left: 20px;
+        }
+
+        .ghost-bottom {
+            position: absolute;
+            bottom: -20px;
+            width: 100%;
+        }
+
+        .ghost-bottom span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255,255,255,0.8);
+            border-radius: 0 0 50% 50%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        /* 墓碑 */
+        .grave {
+            position: absolute;
+            width: 100px;
+            height: 150px;
+            background-color: #ccc;
+            top: calc(100vh - 150px);
+            left: 10%;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            transform: rotate(-5deg);
+        }
+
+        .grave:before {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            width: 140px;
+            height: 20px;
+            background-color: #999;
+            border-radius: 50%;
+        }
+
+        /* 蜘蛛网 */
+        .spiderweb {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 10%;
+            opacity: 0.5;
+        }
+
+        .spiderweb:before, .spiderweb:after {
+            content: '';
+            position: absolute;
+            background-color: #fff;
+        }
+
+        .spiderweb:before {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            left: 0;
+        }
+
+        .spiderweb:after {
+            width: 2px;
+            height: 100%;
+            top: 0;
+            left: 50%;
+        }
+
+        .web-line {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .web-line:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #fff;
+            top: 50%;
+            left: 0;
+            transform-origin: center;
+        }
+
+        .web-line:nth-child(1):before { transform: rotate(45deg); }
+        .web-line:nth-child(2):before { transform: rotate(30deg); }
+        .web-line:nth-child(3):before { transform: rotate(60deg); }
+        .web-line:nth-child(4):before { transform: rotate(15deg); }
+        .web-line:nth-child(5):before { transform: rotate(75deg); }
+
+        /* 蜘蛛 */
+        .spider {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+            top: 100px;
+            left: 100px;
+            animation: crawl 10s infinite;
+        }
+
+        .spider:before, .spider:after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background-color: #000;
+        }
+
+        .spider:before { top: -10px; left: -5px; transform: rotate(45deg); }
+        .spider:after { top: -10px; left: -5px; transform: rotate(-45deg); }
+
+        @keyframes crawl {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(50px, -50px); }
+            50% { transform: translate(100px, 0); }
+            75% { transform: translate(50px, 50px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* 按钮 */
+        .btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background-color: #8b0000;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+
+        .btn:hover {
+            background-color: #b22222;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255,0,0,0.8);
+        }
+
+        /* 装饰性元素 */
+        .cobweb {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            opacity: 0.3;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .moon {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="moon"></div>
+
+<h1>万圣节快乐!</h1>
+
+<div class="pumpkin-container">
+    <div class="pumpkin">
+        <div class="eye left-eye"></div>
+        <div class="eye right-eye"></div>
+        <div class="mouth"></div>
+    </div>
+</div>
+
+<button class="btn" onclick="scare()">不给糖就捣蛋!</button>
+
+<div class="spiderweb">
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="web-line"></div>
+    <div class="spider"></div>
+</div>
+
+<div class="grave">
+    R.I.P.<br>
+    这里躺着<br>
+    胆小鬼
+</div>
+
+<script>
+    // 创建蝙蝠
+    function createBats() {
+        const numBats = 5;
+        for (let i = 0; i < numBats; i++) {
+            const bat = document.createElement('div');
+            bat.className = 'bat';
+            bat.style.top = `${Math.random() * 50 + 10}vh`;
+            bat.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            bat.style.animationDelay = `${Math.random() * 5}s`;
+            document.body.appendChild(bat);
+        }
+    }
+
+    // 创建幽灵
+    function createGhosts() {
+        const numGhosts = 3;
+        for (let i = 0; i < numGhosts; i++) {
+            const ghost = document.createElement('div');
+            ghost.className = 'ghost';
+            ghost.style.left = `${Math.random() * 80 + 10}vw`;
+            ghost.style.top = `${Math.random() * 40 + 20}vh`;
+            ghost.style.animationDuration = `${Math.random() * 4 + 4}s`;
+            ghost.style.animationDelay = `${Math.random() * 3}s`;
+
+            ghost.innerHTML = `
+                    <div class="ghost-mouth"></div>
+                    <div class="ghost-bottom">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                `;
+
+            document.body.appendChild(ghost);
+        }
+    }
+
+    // 惊吓效果
+    function scare() {
+        // 闪烁效果
+        document.body.style.transition = 'background-color 0.1s';
+        for (let i = 0; i < 10; i++) {
+            setTimeout(() => {
+                document.body.style.backgroundColor = i % 2 === 0 ? '#ff0000' : '#1a0f33';
+            }, i * 100);
+        }
+
+        // 震动效果
+        const pumpkin = document.querySelector('.pumpkin');
+        pumpkin.style.animation = 'none';
+        setTimeout(() => {
+            pumpkin.style.animation = 'bounce 3s infinite';
+        }, 1000);
+
+        // 随机位置出现一个大幽灵
+        const bigGhost = document.createElement('div');
+        bigGhost.className = 'ghost';
+        bigGhost.style.width = '200px';
+        bigGhost.style.height = '250px';
+        bigGhost.style.left = '50%';
+        bigGhost.style.top = '50%';
+        bigGhost.style.transform = 'translate(-50%, -50%)';
+        bigGhost.style.zIndex = '10';
+        bigGhost.style.opacity = '0.9';
+
+        bigGhost.innerHTML = `
+                <div class="ghost-mouth" style="width: 100px; height: 50px; top: 150px; left: 50px;"></div>
+                <div class="ghost-bottom" style="width: 100%;">
+                    <span style="width: 50px; height: 50px;"></span>
+                    <span style="width: 50px; height: 50px;"></span>
+                    <span style="width: 50px; height: 50px;"></span>
+                    <span style="width: 50px; height: 50px;"></span>
+                </div>
+            `;
+
+        document.body.appendChild(bigGhost);
+
+        // 3秒后移除大幽灵
+        setTimeout(() => {
+            bigGhost.style.opacity = '0';
+            bigGhost.style.transition = 'opacity 1s';
+            setTimeout(() => bigGhost.remove(), 1000);
+        }, 3000);
+    }
+
+    // 南瓜点击效果
+    document.querySelector('.pumpkin').addEventListener('click', () => {
+        const eyes = document.querySelectorAll('.eye');
+        const mouth = document.querySelector('.mouth');
+
+        // 改变表情
+        eyes.forEach(eye => {
+            eye.style.borderRadius = eye.style.borderRadius === '50%' ? (eye.classList.contains('left-eye') ? '0 40%' : '40% 0') : '50%';
+        });
+
+        mouth.style.borderRadius = mouth.style.borderRadius === '50%' ? '0 0 50% 50%' : '50%';
+    });
+
+    // 初始化
+    window.onload = () => {
+        createBats();
+        createGhosts();
+    };
+</script>
+</body>
+</html>
